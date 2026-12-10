@@ -81,7 +81,7 @@ async def complete_json(llm: LLM, *, role: str, system: str, user: str) -> dict[
 class ChatLLM:
     """Two ChatOpenAI clients: a precise one for analysis, a creative one for the Writer."""
 
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, http_client: Any = None) -> None:
         from langchain_openai import ChatOpenAI
 
         common: dict[str, Any] = {
@@ -90,6 +90,8 @@ class ChatLLM:
             "timeout": settings.llm_timeout_s,
             "max_retries": settings.llm_max_retries,
         }
+        if http_client is not None:  # tests: an httpx.AsyncClient with a mock transport
+            common["http_async_client"] = http_client
         self._precise = ChatOpenAI(model=settings.llm_model, temperature=0.2, **common)
         self._creative = ChatOpenAI(
             model=settings.creative_model, temperature=0.9, max_tokens=2500, **common
