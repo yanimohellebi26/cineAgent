@@ -92,6 +92,29 @@ async def test_per_ip_quota_returns_429_with_retry_after(client):
     assert meta["limits"] == {"per_hour": 2, "remaining": 0}
 
 
+async def test_quota_behind_a_proxy_ignores_spoofed_forwarded_for(tmp_path):
+    settings = Settings(
+        llm_provider="fake",
+        database_url=f"sqlite+aiosqlite:///{tmp_path / 'proxy.db'}",
+        rate_limit_per_hour=1,
+        trust_proxy=True,
+    )
+    app = create_app(settings, llm=FakeLLM(), film_source=FakeFilmSource())
+    async with app.router.lifespan_context(app):
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as http:
+
+            async def post(forwarded: str) -> int:
+                headers = {"X-Forwarded-For": forwarded}
+                response = await http.post("/api/generations", json=BUTTERFLY, headers=headers)
+                return response.status_code
+
+            assert await post("9.9.9.9") == 200
+            # same real client (appended by the proxy), new fake address in front
+            assert await post("1.2.3.4, 9.9.9.9") == 429
+            assert await post("5.5.5.5") == 200  # another real client
+
+
 async def test_meta_lists_modes_directors_and_genres(client):
     meta = (await client.get("/api/meta")).json()
     assert [m["id"] for m in meta["modes"]] == ["butterfly", "genre_swap", "director_cut"]

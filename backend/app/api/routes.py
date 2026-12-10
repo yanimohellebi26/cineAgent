@@ -24,10 +24,12 @@ router = APIRouter(prefix="/api")
 
 
 def client_ip(request: Request) -> str:
+    """Behind one trusted proxy, the right-most X-Forwarded-For entry is the address the
+    proxy saw; the left-most ones are whatever the client chose to send."""
     if request.app.state.settings.trust_proxy:
         forwarded = request.headers.get("x-forwarded-for")
         if forwarded:
-            return forwarded.split(",")[0].strip()
+            return forwarded.split(",")[-1].strip()
     return request.client.host if request.client else "unknown"
 
 

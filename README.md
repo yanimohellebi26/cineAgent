@@ -86,6 +86,24 @@ API answers 403 without it. Without it, paste a synopsis in the form instead.
 
 Every setting is documented in [`backend/.env.example`](backend/.env.example).
 
+With Docker instead: `docker compose up --build -d` (reads `backend/.env`), then
+`docker compose down` to stop.
+
+## Deploy
+
+The API key never reaches the browser: the UI only talks to the API, which holds the key
+and applies the quotas (`RATE_LIMIT_PER_HOUR` per IP, `DAILY_GENERATION_CAP` overall).
+
+1. **API on Render**: *New → Blueprint* on this repository uses [`render.yaml`](render.yaml)
+   (Docker, free plan, health check). Fill in `LLM_API_KEY`, `LLM_BASE_URL`,
+   `LLM_MODEL`, `WIKIPEDIA_CONTACT` (the demo URL) and `CORS_ORIGINS` (the Vercel URL, as a
+   JSON list). The same image runs on a Hugging Face Docker Space with `PORT=7860`.
+2. **UI on Vercel**: import the repository with *Root Directory* `frontend` and set
+   `NEXT_PUBLIC_API_URL` to the Render URL.
+
+On Render's free plan the SQLite file is ephemeral (history resets on redeploy) and the
+service sleeps when idle, so the first request after a pause is slow.
+
 ## API
 
 | Method | Path | Description |
@@ -108,7 +126,7 @@ curl -N -X POST localhost:8000/api/generations -H 'Content-Type: application/jso
 ## Tests and quality
 
 ```bash
-make test        # 48 backend tests, offline (fake LLM, mocked HTTP), about 1 s
+make test        # 49 backend tests, offline (fake LLM, mocked HTTP), about 1 s
 make lint        # ruff + eslint
 make typecheck   # tsc
 make build       # next build
@@ -116,7 +134,8 @@ make e2e         # the real pipeline on 3 films with the provider in backend/.en
 ```
 
 The tests cover the graph (happy path, revision loop, revision cap, unknown film), the SSE
-API (event order, persistence, validation, quota), the critic's scoring rules, JSON
+API (event order, persistence, validation, per-IP quota including spoofed
+`X-Forwarded-For`), the critic's scoring rules, JSON
 extraction from chatty answers, the `ChatOpenAI` wrapper against a mocked
 OpenAI-compatible server, and the Wikipedia client. CI runs the same checks on every push.
 
