@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b10;
+  --color-panel: #14141c;
+  --color-edge: #26262f;
+  --color-muted: #9a98a6;
+  --color-amber: #f2b441;
+  --color-amber-dim: #b9852a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 50% -200px, rgb(242 180 65 / 0.12), transparent),
+    var(--color-ink);
+  color: #ece9f2;
+  font-family: var(--font-sans);
+}
+
+.cursor::after {
+  content: "▍";
+  margin-left: 2px;
+  color: var(--color-amber);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor::after {
+    animation: none;
+  }
+}

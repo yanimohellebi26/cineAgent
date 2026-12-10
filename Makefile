@@ -1,6 +1,7 @@
 PY      := backend/.venv/bin/python
 PIP     := $(PY) -m pip
 FILMS   ?= "The Matrix" "Titanic" "Spirited Away"
+API_PORT ?= 8000
 
 .PHONY: help setup setup-backend setup-frontend dev-backend dev-frontend test lint \
         lint-backend lint-frontend format typecheck build e2e docker-up docker-down
@@ -18,8 +19,8 @@ setup-backend: ## Create backend/.venv and install the backend with dev extras
 setup-frontend: ## Install frontend dependencies
 	cd frontend && npm install
 
-dev-backend: ## Run the API on :8000 (reads backend/.env)
-	cd backend && .venv/bin/uvicorn app.main:create_app --factory --reload --port 8000
+dev-backend: ## Run the API on :8000 (reads backend/.env; API_PORT=... to change)
+	cd backend && .venv/bin/uvicorn app.main:create_app --factory --reload --port $(API_PORT)
 
 dev-frontend: ## Run the Next.js app on :3000
 	cd frontend && npm run dev
