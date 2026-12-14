@@ -33,7 +33,7 @@ def test_enrichment_reads_the_fetched_article_not_a_canned_film():
     user = f"Article: {TITANIC.title}\n\nIntroduction:\n{TITANIC.lead}\n\nPlot:\n{TITANIC.plot}"
     facts = json.loads(demo_enrichment("", user))
 
-    assert facts["title"] == "Titanic (1997 film)"
+    assert facts["title"] == "Titanic"  # Wikipedia's "(1997 film)" is dropped
     assert facts["year"] == "1997"
     assert facts["genre"] == "epic romance and disaster"
     assert facts["synopsis"].startswith("In 1996, treasure hunter Brock Lovett")
@@ -53,13 +53,10 @@ def test_enrichment_uses_a_pasted_synopsis():
     [
         (
             {"mode": "butterfly", "butterfly_change": "Jack finds a lifeboat seat"},
-            "Titanic (1997 film): what if Jack finds a lifeboat seat?",
+            "Titanic: what if Jack finds a lifeboat seat?",
         ),
-        ({"mode": "genre_swap", "target_genre": "comedy"}, "Titanic (1997 film), as a comedy"),
-        (
-            {"mode": "director_cut", "director": "nolan"},
-            "Titanic (1997 film): the Christopher Nolan cut",
-        ),
+        ({"mode": "genre_swap", "target_genre": "comedy"}, "Titanic, as a comedy"),
+        ({"mode": "director_cut", "director": "nolan"}, "Titanic: the Christopher Nolan cut"),
     ],
 )
 async def test_offline_demo_runs_every_mode_and_says_it_is_scripted(request_fields, headline):

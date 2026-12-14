@@ -16,10 +16,10 @@ from typing import Any
 DEMO_MODEL_NAME = "offline demo (scripted, no LLM)"
 
 DEMO_NOTICE = (
-    "*Offline demo: this server has no LLM key, so the Writer returns this scripted "
+    "Offline demo: this server has no LLM key, so the Writer returns this scripted "
     "outline instead of a ~700-word ending. The film facts come from the Wikipedia "
     "article fetched for this run; with a model configured, every agent writes its own "
-    "answer.*"
+    "answer."
 )
 
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"“(])")
@@ -60,7 +60,8 @@ def demo_enrichment(_system: str, user: str) -> str:
         title = _line_value(user, "Title given by the user: ")
         lead, plot = "", _section(user, "Synopsis:\n")
     else:
-        title = _line_value(user, "Article: ")
+        # "Titanic (1997 film)" -> "Titanic": a model drops Wikipedia's disambiguation too.
+        title = re.sub(r"\s+\([^()]*\bfilm\)$", "", _line_value(user, "Article: "))
         lead = _section(user, "Introduction:\n", "\n\nPlot:\n")
         plot = _section(user, "\n\nPlot:\n")
     story = _sentences(plot or lead)

@@ -12,8 +12,11 @@ agents work live: one looks the film up on Wikipedia, one plans the new ending, 
 it token by token, one critiques it and sends it back for a rewrite if it is weak, and one
 assembles the result.
 
-**Live demo:** not deployed yet. Run it locally in two commands (below), even without an
-API key, using the offline mode.
+**Live demo: [cineagent-sigma.vercel.app](https://cineagent-sigma.vercel.app)** (no sign-up,
+nothing to install). The public demo runs without an LLM key: the Wikipedia lookup, the
+LangGraph graph and the live stream are real, the agents' texts are scripted and say so.
+Three [endings written by Gemini](#example-runs) through the same pipeline are one click
+away on the page.
 
 ![CineAgent interface](docs/screenshot.png)
 
@@ -94,6 +97,21 @@ With Docker instead: `docker compose up --build -d` (reads `backend/.env`), then
 The API key never reaches the browser: the UI only talks to the API, which holds the key
 and applies the quotas (`RATE_LIMIT_PER_HOUR` per IP, `DAILY_GENERATION_CAP` overall).
 
+The public demo runs on Vercel as two projects from this repository:
+
+- **API** (`backend/`): [`backend/api/index.py`](backend/api/index.py) serves the FastAPI app
+  as one Python function. With no `LLM_API_KEY` (or `VERTEX_API_KEY`) in the project's
+  environment it starts the scripted offline demo; adding one (plus `LLM_BASE_URL` /
+  `LLM_MODEL`) turns the same deployment into the real thing. SQLite lives in `/tmp`.
+- **UI** (`frontend/`): builds on Vercel point at the demo API unless
+  `NEXT_PUBLIC_API_URL` is set (see [`next.config.ts`](frontend/next.config.ts)).
+
+Both Vercel projects are connected to this repository with *Root Directory* `backend` and
+`frontend`, so a push to `master` redeploys them. If the UI gets another domain, add it to
+`CORS_ORIGINS` on the API.
+
+Or with Docker:
+
 1. **API on Render**: *New → Blueprint* on this repository uses [`render.yaml`](render.yaml)
    (Docker, free plan, health check). Fill in `LLM_API_KEY`, `LLM_BASE_URL`,
    `LLM_MODEL`, `WIKIPEDIA_CONTACT` (the demo URL) and `CORS_ORIGINS` (the Vercel URL, as a
@@ -111,6 +129,7 @@ service sleeps when idle, so the first request after a pause is slow.
 | `POST` | `/api/generations` | Run the pipeline. Body: `title`, `mode` (`butterfly`, `genre_swap`, `director_cut`) and its option (`butterfly_change`, `target_genre` or `director`); optional `butterfly_moment`, `synopsis`. Answers with an SSE stream. |
 | `GET` | `/api/generations/{id}` | A stored run: result, agent trace, model, duration |
 | `GET` | `/api/generations` | Latest successful endings |
+| `GET` | `/api/examples` | The recorded runs (read them with `/api/generations/{id}`) |
 | `GET` | `/api/meta` | Modes, directors, genres, model name, remaining quota |
 | `GET` | `/api/health` | Liveness |
 
@@ -166,6 +185,8 @@ backend/
   app/services/   llm.py (ChatLLM, FakeLLM), wikipedia.py, film_cache.py, rate_limit.py
   app/api/        routes.py (SSE), schemas.py (request validation)
   app/db/         SQLAlchemy models and repositories
+  app/examples/   recorded runs served by /api/examples
+  api/index.py    Vercel entry point (keyless defaults)
   scripts/e2e.py  run the pipeline on several films from the command line
   tests/
 frontend/
@@ -179,7 +200,9 @@ frontend/
 - Run end to end with a real model on three films only (above); the OpenAI-compatible
   path is tested against a mocked server, not yet against a live provider.
 - Quotas are kept in memory, which is right for a single demo instance; several instances
-  would need Redis.
+  would need Redis. On Vercel each function instance counts on its own and keeps its own
+  short-lived SQLite history, which is acceptable for the keyless demo (it costs nothing)
+  but not for a deployment with a paid key.
 - English Wikipedia by default (`WIKIPEDIA_LANG` changes it); the prompts ask for English.
 
 Next ideas, from the product plan: screenplay output, a debate mode with two writers,

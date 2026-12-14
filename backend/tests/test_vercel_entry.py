@@ -14,6 +14,8 @@ from app.config import get_settings
 from app.services.demo_llm import DEMO_MODEL_NAME
 from tests.conftest import FakeFilmSource
 
+DEMO_UI = "https://cineagent-sigma.vercel.app"
+
 
 class OfflineWikipedia(FakeFilmSource):
     def __init__(self, *_args, **_kwargs) -> None:
@@ -37,13 +39,15 @@ async def test_entry_runs_the_offline_demo_without_a_key_or_lifespan(tmp_path, m
             # No lifespan_context here: the platform may not send lifespan events.
             transport = httpx.ASGITransport(app=entry.app)
             async with httpx.AsyncClient(transport=transport, base_url="http://test") as http:
-                meta = (await http.get("/api/meta")).json()
+                response = await http.get("/api/meta", headers={"Origin": DEMO_UI})
+                meta = response.json()
                 body = {"title": "The Matrix", "mode": "genre_swap", "target_genre": "comedy"}
                 stream = (await http.post("/api/generations", json=body)).text
         finally:
             get_settings.cache_clear()
             sys.modules.pop("api.index", None)
 
+    assert response.headers["access-control-allow-origin"] == DEMO_UI
     assert meta["offline"] is True
     assert meta["model"] == DEMO_MODEL_NAME
     assert "event: result" in stream

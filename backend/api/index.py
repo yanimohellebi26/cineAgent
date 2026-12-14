@@ -26,7 +26,7 @@ DEFAULTS = {
     "DATABASE_URL": "sqlite+aiosqlite:////tmp/cineagent.db",
     "WIKIPEDIA_CONTACT": "https://github.com/yanimohellebi26/cineAgent",
     "TRUST_PROXY": "true",
-    "CORS_ORIGINS": '["https://cineagent.vercel.app", "http://localhost:3000"]',
+    "CORS_ORIGINS": '["https://cineagent-sigma.vercel.app", "http://localhost:3000"]',
 }
 if not (os.environ.get("LLM_API_KEY") or os.environ.get("VERTEX_API_KEY")):
     DEFAULTS["LLM_PROVIDER"] = "fake"
