@@ -1,0 +1,10 @@
+# Safety net for `vercel` run from the repository root: never upload local secrets or
+# build artefacts. backend/ and frontend/ have their own .vercelignore as well.
+**/.env
+**/.env.*
+!**/.env.example
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/*.db

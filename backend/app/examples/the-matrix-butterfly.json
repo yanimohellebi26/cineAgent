@@ -1,0 +1,95 @@
+{
+  "id": "example-the-matrix-butterfly",
+  "title": "The Matrix",
+  "mode": "butterfly",
+  "headline": "The Blue Pill Awakening",
+  "overall": 8.0,
+  "created_at": "2026-12-14T15:09:48+00:00",
+  "status": "completed",
+  "params": {
+    "title": "The Matrix",
+    "mode": "butterfly",
+    "butterfly_change": "Neo takes the blue pill"
+  },
+  "result": {
+    "headline": "The Blue Pill Awakening",
+    "ending": "Thomas Anderson wakes up with a gasp, sweat-drenched sheets tangled around his legs. The morning sun filters through his dingy blinds, illuminating the cluttered desk and the steady, reassuring blink of his computer monitor. There is no leather-clad rebel, no silver mirror, and no choice. It was just an exceptionally vivid, feverish dream. He swallows hard, his throat dry, and reaches for his tie. \n\nAn hour later, Thomas sits in his gray fabric cubicle at Metacortex, the hum of the air conditioner buzzing in his ears. His boss, Mr. Rhineheart, stands over him, lecturing him about conformity and being part of a team, but Thomas can barely hear him. His fingers hover over the keyboard. A phantom sensation of a cool, blue pill resting on his tongue lingers in his mouth. He shakes his head, trying to banish the static in his mind, but the feeling of artificiality refuses to fade.\n\nThe elevator doors at the end of the floor slide open with a soft chime. Three men in identical sharp gray suits, dark sunglasses, and earpieces step out. The lead man, Agent Smith, scans the room, his gaze locking onto Thomas with predatory precision.\n\n\"Thomas Anderson,\" Smith says, his voice cutting through the office din like a scalpel. \"You're coming with us.\"\n\nThomas stands, his chair scraping loudly against the linoleum. \"I didn't do anything. I don't know who you are.\"\n\n\"We know who you are, Mr. Anderson,\" Smith says, stepping closer, his expression entirely devoid of humanity. \"And more importantly, we know who is looking for you.\"\n\nBefore Smith can grab Thomas's arm, the ceiling sprinklers burst to life, drenching the office in a sudden, torrential downpour. Fire alarms begin to scream. The glass doors of the lobby shatter inward as Morpheus and Trinity storm the floor, coats billowing, submachine guns roaring. \n\nThe office erupts into absolute chaos. Cubicle walls disintegrate under a hail of gunfire. Drywall turns to dust. Thomas dives beneath his desk, hands over his head, terrified as plaster rains down on his back. He watches through the gap in his desk as Morpheus moves with impossible, lethal grace, trading shots with the Agents. \n\nBut the Agents are too fast, too coordinated. Smith sidesteps Morpheus’s fire, closes the distance, and delivers a brutal strike to Morpheus’s chest. The rebel leader crashes through a plaster column, coughing up blood. Smith pins him to the ground, a cold, metallic syringe catching the fluorescent light. \"You chose the wrong vessel, Morpheus,\" Smith whispers, plunging the needle toward his neck.\n\nAcross the flooded office, Trinity retreats, firing her last rounds into an advancing Agent. Her slide locks back. Empty. She is backed against the massive plate-glass window, eighty stories above the rainy city streets. The Agent draws his weapon, aiming it directly between her eyes. \n\n\"Neo!\" Trinity cries out, her eyes searching the wreckage, finding Thomas cowering under the desk. Her voice is desperate, pleading, filled with an absolute belief in him that he does not understand. \n\nThe Agent squeezes the trigger. \n\nSomething snaps inside Thomas. The terror evaporates, replaced by a sudden, deafening silence. The office noises fade into a low, resonant hum. \n\n\"No!\" Thomas screams, leaping up from the debris. He thrusts his hand forward, palm outward. \n\nThe bullet leaves the Agent's gun, but as it enters the space three feet from Trinity's face, it slows. Then, it stops entirely. \n\nThomas stares. The bullet is suspended in mid-air, vibrating against a visible ripple in the atmosphere. The water droplets from the sprinklers freeze in place, hanging like a galaxy of tiny crystals. \n\nHe looks down at his hand. The skin is gone. In its place, vertical rows of glowing green code cascade down his fingers, pulsing to the beat of his heart. The beige walls of Metacortex begin to peel away like burning paper, revealing the infinite, dark void of the machine system beneath. The floor under his feet is no longer carpet, but a grid of light. \n\nThomas Anderson looks at the frozen Agent, then at Trinity, who stares back at him in awe. He clenches his fist, and the suspended bullet drops harmlessly to the floor. The blue pill was a lie. The dream was the reality. He is the One.",
+    "word_count": 706,
+    "mode": "butterfly",
+    "mode_label": "Butterfly Effect",
+    "premise": "At “Morpheus offers Neo the choice between the red and blue pills”, one thing changes: Neo takes the blue pill.",
+    "film": {
+      "title": "The Matrix",
+      "year": "1999",
+      "genre": "Science fiction–action",
+      "original_ending": "After being resurrected by Trinity's confession of love, Neo gains the ability to perceive and manipulate the Matrix's code, allowing him to effortlessly destroy Agent Smith. He escapes back to the real world just as the Nebuchadnezzar's electromagnetic pulse disables the attacking Sentinels. Later, Neo returns to the Matrix to deliver a warning message to the system, vowing to show humanity a world of limitless possibilities before flying away.",
+      "source": "wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/The_Matrix"
+    },
+    "divergence_points": [
+      {
+        "moment": "Morpheus offers Neo the choice between the red and blue pills.",
+        "original_outcome": "Neo takes the red pill and awakens in the real world.",
+        "what_if": "Neo takes the blue pill"
+      },
+      {
+        "moment": "Cypher meets with Agent Smith in the restaurant.",
+        "original_outcome": "Cypher agrees to betray Morpheus in exchange for being reinserted into the Matrix.",
+        "what_if": "Cypher has a change of heart and confesses his doubts to Morpheus instead"
+      },
+      {
+        "moment": "Neo and Trinity enter the military stronghold to rescue Morpheus.",
+        "original_outcome": "They successfully rescue Morpheus, but Neo is trapped inside the Matrix.",
+        "what_if": "Trinity is captured alongside Morpheus, leaving Neo to face the Agents alone"
+      }
+    ],
+    "scores": {
+      "coherence": 7.0,
+      "creativity": 8.0,
+      "fidelity": 9.0,
+      "surprise": 8.0,
+      "overall": 8.0,
+      "feedback": "This is a thrilling and highly cinematic concept that beautifully subverts the 'blue pill' dead-end. To make it truly airtight, clarify the mechanics of how Neo can manipulate the code while still physically wired into the power plant, as the lore usually requires a freed mind to hack the system. Consider framing his awakening as a system glitch caused by his mind actively rejecting the blue pill's sedative code.",
+      "plot_holes": [
+        "Neo manifests the powers of 'The One' (stopping bullets, seeing code) while still physically plugged into the Matrix power plant, bypassing the established rule that a human must be unplugged from the hardware to manipulate the simulation.",
+        "Morpheus and Trinity launch a suicidal, high-profile assault on Metacortex to rescue someone who actively rejected them and chose to stay asleep, which contradicts their usual stealthy, calculated approach to finding the One."
+      ],
+      "passed": true
+    },
+    "score_history": [
+      8.0
+    ],
+    "revisions": 0
+  },
+  "steps": [
+    {
+      "agent": "enrichment",
+      "summary": "The Matrix (1999): Science fiction–action; Neo, Morpheus, Trinity.",
+      "duration_ms": 73769
+    },
+    {
+      "agent": "analyst",
+      "summary": "3 divergence points; branching at: Morpheus offers Neo the choice between the red and blue pills.",
+      "duration_ms": 157118
+    },
+    {
+      "agent": "writer",
+      "summary": "Wrote draft 1 (711 words).",
+      "duration_ms": 12409
+    },
+    {
+      "agent": "critic",
+      "summary": "Overall 8.0/10, passes.",
+      "duration_ms": 9849
+    },
+    {
+      "agent": "formatter",
+      "summary": "Formatted “The Blue Pill Awakening” (706 words).",
+      "duration_ms": 0
+    }
+  ],
+  "revisions": 0,
+  "error": null,
+  "model": "gemini-3.5-flash",
+  "duration_ms": 253161
+}

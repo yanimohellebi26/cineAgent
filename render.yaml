@@ -1,0 +1,29 @@
+# Render Blueprint for the CineAgent API (the UI goes on Vercel, see README "Deploy").
+# Secrets marked `sync: false` are asked for when the blueprint is applied.
+services:
+  - type: web
+    name: cineagent-api
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    buildFilter:
+      paths: ["backend/**"]
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: WIKIPEDIA_CONTACT
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false # e.g. ["https://cineagent.vercel.app"]
+      - key: TRUST_PROXY
+        value: "true"
+      - key: RATE_LIMIT_PER_HOUR
+        value: "5"
+      - key: DAILY_GENERATION_CAP
+        value: "100"

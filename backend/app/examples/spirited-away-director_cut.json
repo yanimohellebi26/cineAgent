@@ -1,0 +1,92 @@
+{
+  "id": "example-spirited-away-director_cut",
+  "title": "Spirited Away",
+  "mode": "director_cut",
+  "headline": "The Hum of the New House",
+  "overall": 8.8,
+  "created_at": "2026-12-14T15:11:51+00:00",
+  "status": "completed",
+  "params": {
+    "title": "Spirited Away",
+    "mode": "director_cut",
+    "director": "lynch"
+  },
+  "result": {
+    "headline": "The Hum of the New House",
+    "ending": "Chihiro steps out of the stone tunnel’s mouth, her feet sinking into the overgrown grass. The bright daylight of the meadow is gone, replaced by a flat, overexposed glare that drains the color from the trees. There is no sound of wind, no birdsong. Instead, a low, vibrating industrial hum rattles the air, like a massive generator buried deep beneath the earth. \n\nHer parents are waiting by their dusty Audi. They do not turn to look at her, their bodies stiff and perfectly still. When her father finally speaks, his voice is a warped, phonetic nightmare, the words reversed and pitched in an unsettling, metallic cadence. *“Etal eb ot gniog er’eW,”* he says, his face twisting into a wide, frozen smile that doesn’t reach his eyes. His teeth are too white, too many. \n\nHer mother opens the passenger door, her movements jerky, like a marionette on tight strings. *“Yrrhu pu, Orihihc,”* she warps, her voice sounding like a vinyl record spinning backward. Chihiro climbs into the back seat, her chest tightening. The interior of the car smells of stale grease and damp earth. \n\nThey drive. Outside the window, the trees blur into a continuous, sickening smear of green. The car moves without the sound of an engine, gliding in silence save for the omnipresent, heavy drone vibrating through the floorboards. \n\nThey pull into the driveway of their new home. It is a pristine, beige split-level house, identical to the others on the empty suburban street. The lawn is an impossible, vibrant green, manicured to a razor’s edge. As Chihiro steps out of the car, her foot catches on a loose flap of the sod. Beneath the perfect plastic-green turf, the soil is a black, putrid soup, teeming with a writhing mass of blind white grubs and clicking beetles. \n\nShe looks up at the car’s rearview mirror. Her parents are still sitting in the front seats, staring straight ahead through the windshield. For a fraction of a second, the glass reflects a different image: their human features melt away, their faces stretching into bloated, wet pig snouts, nostrils flared and dripping. Chihiro blinks, and they are human again, locked in their rigid, plastic smiles. \n\nSlowly, Chihiro walks up the stairs of the silent house. Her new bedroom is empty except for a few cardboard boxes, all of them taped shut and completely blank. The industrial hum is louder here, vibrating in her teeth, shaking the glass pane of the window.\n\nStanding in the center of the room, bathed in a cold, blue twilight, is another girl. \n\nChihiro stops. The girl is her exact double, but she wears the faded, oversized pink working uniform of the bathhouse. Her hair is tied back, secured by the purple hairband Zeniba wove for her. The threads of the band spark with a faint, electrical violet light. \n\n“Who are you?” Chihiro whispers. \n\nThe double does not move her lips. Instead, a dry, scratching whisper emanates from her chest, sounding like dead leaves dragged across concrete. *“The river never dried,”* the double says. *“It just went behind the wall.”* \n\nThe double raises a pale hand, pointing toward the window. \n\nChihiro approaches the glass. Outside, the sky has turned the color of bruised iron. The pristine suburban street is cracking open. From the deep fissures in the asphalt, dark, thick water begins to bubble up. It is not a flood of rain, but a rising tide from the deep earth, smelling of ancient silt, rotting reeds, and cold metal. \n\nThe dark water rises rapidly, swallowing the tires of the Audi, creeping up the manicured lawns, drowning the bright green plastic grass. In the reflection of the glass, Chihiro watches the water rise to the level of the windowsill. Behind her, the silent double stands perfectly still, the purple hairband casting a cold glow over the room. The industrial drone swells into a deafening, rhythmic thrum—the heartbeat of a drowned world. Chihiro stares out into the rising dark, her face frozen in quiet, unresolved terror.",
+    "word_count": 666,
+    "mode": "director_cut",
+    "mode_label": "Director's Cut",
+    "premise": "David Lynch re-cuts the ending from “When Chihiro crosses the riverbed and reunites with her parents at their car”.",
+    "film": {
+      "title": "Spirited Away",
+      "year": "2001",
+      "genre": "Animated fantasy",
+      "original_ending": "Yubaba tests Chihiro by asking her to identify her parents among a group of pigs, and Chihiro correctly answers that none of them are her parents. This breaks her contract, restores her real name, and allows her to cross the now-dry riverbed to her restored parents. Before leaving for her new home, Chihiro looks back at the tunnel, still wearing the protective hairband given to her by Zeniba.",
+      "source": "wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    "divergence_points": [
+      {
+        "moment": "When Chihiro is asked by Yubaba to identify her parents among the pigs.",
+        "original_outcome": "Chihiro correctly guesses that none of the pigs are her parents, breaking the contract.",
+        "what_if": "Chihiro points to a pig that speaks to her in her mother's voice, trapping her in a loop of identity confusion."
+      },
+      {
+        "moment": "When Chihiro and Haku are flying back from Zeniba's cottage.",
+        "original_outcome": "Chihiro remembers Haku's real name, freeing him from Yubaba's control.",
+        "what_if": "Chihiro forgets her own name entirely, merging her identity with Haku's as they fly into an endless void."
+      },
+      {
+        "moment": "When Chihiro crosses the riverbed and reunites with her parents at their car.",
+        "original_outcome": "Chihiro reunites with her normal human parents and they drive away to their new suburban life.",
+        "what_if": "Chihiro returns to her parents, but the suburban world they enter is infected by the uncanny logic of the spirit world."
+      }
+    ],
+    "scores": {
+      "coherence": 9.0,
+      "creativity": 9.0,
+      "fidelity": 8.0,
+      "surprise": 9.0,
+      "overall": 8.8,
+      "feedback": "An exceptional translation of David Lynch's signature motifs into Miyazaki's world, particularly the Blue Velvet-esque rot beneath the suburban sod and the haunting double. To elevate it further, try to make the reversed speech feel slightly less like a direct Twin Peaks homage and more integrated into the specific Shinto-adjacent folklore of Spirited Away. You could also lean a bit more into 'uncanny humor' during the car ride to break up the tension before the final dread sets in.",
+      "plot_holes": [],
+      "passed": true
+    },
+    "score_history": [
+      8.8
+    ],
+    "revisions": 0
+  },
+  "steps": [
+    {
+      "agent": "enrichment",
+      "summary": "Spirited Away (2001): Animated fantasy; Chihiro \"Sen\" Ogino, Haku, Yubaba.",
+      "duration_ms": 10584
+    },
+    {
+      "agent": "analyst",
+      "summary": "3 divergence points; branching at: When Chihiro crosses the riverbed and reunites with her parents at their car.",
+      "duration_ms": 8468
+    },
+    {
+      "agent": "writer",
+      "summary": "Wrote draft 1 (673 words).",
+      "duration_ms": 12772
+    },
+    {
+      "agent": "critic",
+      "summary": "Overall 8.8/10, passes.",
+      "duration_ms": 7447
+    },
+    {
+      "agent": "formatter",
+      "summary": "Formatted “The Hum of the New House” (666 words).",
+      "duration_ms": 0
+    }
+  ],
+  "revisions": 0,
+  "error": null,
+  "model": "gemini-3.5-flash",
+  "duration_ms": 39282
+}
