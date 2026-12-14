@@ -27,7 +27,7 @@ async def test_happy_path_runs_every_agent_once(llm, source):
     assert result["mode_label"] == "Butterfly Effect"
     assert result["revisions"] == 0
     assert result["film"]["source_url"] == "https://en.wikipedia.org/wiki/The_Matrix"
-    assert "Neo takes the blue pill" in result["premise"]
+    assert result["premise"] == "At “The pill choice”, one thing changes: Neo takes the blue pill."
 
 
 async def test_low_score_triggers_one_revision_with_feedback():

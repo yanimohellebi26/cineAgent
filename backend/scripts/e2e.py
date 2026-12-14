@@ -1,11 +1,13 @@
 """Run the full pipeline on a few films with the provider configured in ``backend/.env``.
 
     python -m scripts.e2e "The Matrix" "Titanic" "Spirited Away"
-    python -m scripts.e2e --save ../docs/examples "The Matrix"
+    python -m scripts.e2e --save ../docs/examples --record app/examples "The Matrix"
 
 Each film gets a different mode (butterfly, genre swap, director's cut, in turn). The
 script prints the agent trace and scores, and exits non-zero if any run fails. With
 ``LLM_PROVIDER=fake`` it still hits Wikipedia, which checks the lookup without an API key.
+``--save`` writes each result as Markdown; ``--record`` writes it as JSON for the API's
+``/api/examples`` (shown by a deployment that has no key).
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ from typing import Any
 
 from app.agents.graph import Pipeline, PipelineConfig
 from app.config import get_settings
+from app.services.examples import make_record, write_record
 from app.services.film_cache import InMemoryFilmCache
 from app.services.llm import build_llm
 from app.services.wikipedia import WikipediaClient
@@ -72,7 +75,7 @@ def write_example(folder: Path, request: dict[str, Any], markdown: str) -> Path:
     return path
 
 
-async def main(titles: list[str], save: Path | None) -> int:
+async def main(titles: list[str], save: Path | None, record: Path | None = None) -> int:
     settings = get_settings()
     wikipedia = WikipediaClient(settings.wikipedia_lang, settings.wikipedia_contact)
     pipeline = Pipeline(
@@ -108,6 +111,9 @@ async def main(titles: list[str], save: Path | None) -> int:
             if save:
                 markdown = to_markdown(request, state, pipeline.model_name, secs)
                 print(f"   saved {write_example(save, request, markdown)}\n")
+            if record:
+                entry = make_record(request, state, pipeline.model_name, int(secs * 1000))
+                print(f"   recorded {write_record(record, entry)}\n")
     finally:
         await wikipedia.aclose()
     print(f"{len(titles) - failures}/{len(titles)} films completed")
@@ -118,5 +124,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("titles", nargs="+")
     parser.add_argument("--save", type=Path, help="write each result as Markdown here")
+    parser.add_argument("--record", type=Path, help="write each result as JSON here")
     args = parser.parse_args()
-    sys.exit(asyncio.run(main(args.titles, args.save)))
+    sys.exit(asyncio.run(main(args.titles, args.save, args.record)))

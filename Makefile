@@ -2,9 +2,11 @@ PY      := backend/.venv/bin/python
 PIP     := $(PY) -m pip
 FILMS   ?= "The Matrix" "Titanic" "Spirited Away"
 API_PORT ?= 8000
+# Contact sent to Wikipedia in the User-Agent (required by Wikimedia) unless set.
+REPO_URL := https://github.com/yanimohellebi26/cineAgent
 
 .PHONY: help setup setup-backend setup-frontend dev-backend dev-frontend test lint \
-        lint-backend lint-frontend format typecheck build e2e docker-up docker-down
+        lint-backend lint-frontend format typecheck build e2e e2e-record docker-up docker-down
 
 help:
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -46,7 +48,12 @@ build: ## Production build of the frontend
 	cd frontend && npm run build
 
 e2e: ## Full pipeline on 3 films with the provider configured in backend/.env
-	cd backend && .venv/bin/python -m scripts.e2e $(FILMS)
+	cd backend && WIKIPEDIA_CONTACT="$${WIKIPEDIA_CONTACT:-$(REPO_URL)}" \
+		timeout 600 .venv/bin/python -m scripts.e2e $(FILMS)
+
+e2e-record: ## Same, and save the results to docs/examples (Markdown) and app/examples (JSON)
+	cd backend && WIKIPEDIA_CONTACT="$${WIKIPEDIA_CONTACT:-$(REPO_URL)}" \
+		timeout 600 .venv/bin/python -m scripts.e2e --save ../docs/examples --record app/examples $(FILMS)
 
 docker-up: ## Start backend + frontend with Docker Compose
 	docker compose up --build -d

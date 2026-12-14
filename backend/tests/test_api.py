@@ -121,3 +121,15 @@ async def test_meta_lists_modes_directors_and_genres(client):
     assert len(meta["directors"]) == 8
     assert "film noir" in meta["genres"]
     assert meta["model"] == "fake-llm (offline)"
+    assert meta["offline"] is True
+
+
+async def test_recorded_examples_are_listed_and_served_by_id(client):
+    examples = (await client.get("/api/examples")).json()
+    assert {e["title"] for e in examples} == {"The Matrix", "Titanic", "Spirited Away"}
+    assert all(e["model"] and "fake" not in e["model"] for e in examples)
+
+    stored = (await client.get(f"/api/generations/{examples[0]['id']}")).json()
+    assert stored["status"] == "completed"
+    assert stored["result"]["word_count"] > 300
+    assert [s["agent"] for s in stored["steps"]][-1] == "formatter"

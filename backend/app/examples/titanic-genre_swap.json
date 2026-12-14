@@ -1,0 +1,92 @@
+{
+  "id": "example-titanic-genre_swap",
+  "title": "Titanic",
+  "mode": "genre_swap",
+  "headline": "A Very First-Class Sinking",
+  "overall": 8.8,
+  "created_at": "2026-12-14T15:11:12+00:00",
+  "status": "completed",
+  "params": {
+    "title": "Titanic",
+    "mode": "genre_swap",
+    "target_genre": "comedy"
+  },
+  "result": {
+    "headline": "A Very First-Class Sinking",
+    "ending": "Rose leaps from the descending lifeboat. \"Rose! No!\" Jack screams, his voice cracking. But she is already airborne, her heavy bead-trimmed gown fluttering like a defective parachute. She misses the safety of the lower deck entirely and collides headfirst into Cal Hockley, who is mid-sneer. \n\nThe impact is spectacular. The two barrel backward into a towering pyramid of wooden deck chairs. The stack collapses with a deafening, cartoonish *clatter-smash*, sending splinters and cushions flying into the night air. When the dust settles, Cal is sprawled flat on his back, a white toilet-seat-shaped life ring wedged firmly around his neck like a giant, humiliating ruff. Rose sits up, blinking, completely unharmed, and shakes a stray piece of wicker from her hair. \n\n\"Rose!\" Jack yells, running down the stairs and pulling her up. \"Are you crazy?\"\n\n\"You jump, I jump, remember?\" she says, beaming. \n\nCal groans from the pile of kindling, his hair pointing in three different directions. \"I’m going to sue the White Star Line,\" he mutters to the sky.\n\nBefore he can recover his dignity, the Titanic groans. The stern rears up into the night sky. Jack, Rose, Cal, and a stoic Spicer Lovejoy slide down the steeply tilting deck. They plunge into the freezing Atlantic, splashing into the dark, icy water. \n\nBut instead of the tragic, lonely expanse of ocean, they find themselves bobbing next to a colossal, double-wide mahogany banquet table from the first-class dining saloon. It has floated up from the depths, completely intact, riding high and dry on the water like a luxury barge.\n\nJack climbs onto the sturdy table first, then hauls Rose up. \"It’s huge!\" Rose gasps, squeezing the saltwater from her velvet sleeves. \"There's room for a whole dinner party!\"\n\nSuddenly, Cal splutters to the surface beside them, still wearing the toilet-seat life ring, closely followed by Lovejoy, whose hair remains impeccably parted despite being entirely submerged. They scramble onto the far end of the banquet table. It barely tilts under their weight.\n\n\"Absolutely not,\" Cal wheezes, pointing a dripping, trembling finger at Jack. \"I refuse to share a surface with a third-class passenger. Rose, get over here to the host's end immediately. This seating arrangement is highly improper.\"\n\n\"Oh, grow up, Cal!\" Rose snaps, crossing her arms. \"The ship is literally vertical!\"\n\nBehind them, the Titanic makes a noise like a wet balloon losing air—a prolonged, comical *pffffft*—followed by a sudden, loud *pop* as a boiler explodes. With a final, gentle *plop*, the stern slides into the ocean. The resulting suction merely gives their mahogany raft a playful, merry-go-round spin.\n\n\"Well, there goes the luggage,\" Cal sighs, adjusting his wet bow tie. \"Lovejoy, maintain decorum. Arrange the seating.\"\n\n\"Right away, sir,\" Lovejoy says, pulling a damp linen napkin from his pocket and draping it over his forearm. \"Though I must point out, we lack proper salad forks. And the gentleman from third class is sitting in the place of honor.\"\n\n\"He has a name, Cal!\" Rose yells. \"And his side of the table has much better lumbar support.\"\n\nHours pass. The freezing night gives way to a beautiful, pink dawn. When the rescue ship *Carpathia* finally chugs into the debris field, its crew prepares for a grim recovery operation. Instead, they spot the giant mahogany island of leisure.\n\nUnderneath a massive, dry green velvet drapery they salvaged from the smoking room, the four survivors are huddled close, looking surprisingly cozy. In the center of the table, a deck of slightly soggy playing cards is laid out.\n\n\"Read 'em and weep, boys,\" Rose says, triumphantly slapping down her cards. \"Full house. Three aces, two kings.\"\n\nCal groans, tossing his gold pocket watch into the center pile. \"This is highway robbery. Lovejoy, deal me in for another round. I’m putting up my steel mill shares.\"\n\nJack smiles, leaning back with his hands behind his head. \"I’ll match that.\" He reaches into his coat pocket and pulls out a massive, glowing blue diamond, tossing the Heart of the Ocean casually onto the mahogany wood. It slides to the center, sparkling brilliantly in the morning sun.\n\nCal’s eyes bulge. \"Where did you get that?\"\n\n\"Found it in your coat pocket when you fell on me,\" Rose says with a sweet, devious grin. \"Your bet, Cal.\"\n\nUp on the deck of the *Carpathia*, the captain lowers his binoculars, utterly bewildered. \"Are they... playing poker?\"",
+    "word_count": 727,
+    "mode": "genre_swap",
+    "mode_label": "Genre Swap",
+    "premise": "From “When Rose jumps off the lifeboat to stay with Jack on the sinking Titanic”, the film turns into a comedy.",
+    "film": {
+      "title": "Titanic",
+      "year": "1997",
+      "genre": "Historical romance",
+      "original_ending": "In the present, Rose secretly drops the Heart of the Ocean necklace into the sea over the Titanic wreck. Later, as she lies in her bed, photographs on her dresser show she lived a life of freedom and adventure inspired by Jack. The film ends with a young Rose reuniting with Jack at the Grand Staircase of a pristine Titanic, surrounded and applauded by those who perished.",
+      "source": "wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+    },
+    "divergence_points": [
+      {
+        "moment": "When Rose contemplates jumping off the stern of the ship in Act 1.",
+        "original_outcome": "Jack talks her down, saving her life and starting their romance.",
+        "what_if": "Rose slips, Jack catches her, but they both fall into a safety net accidentally set up by crew members practicing drills."
+      },
+      {
+        "moment": "When Cal frames Jack for stealing the Heart of the Ocean in Act 2.",
+        "original_outcome": "Jack is arrested and locked in the master-at-arms' office.",
+        "what_if": "Jack accidentally reveals he has a duplicate fake necklace he bought from a street vendor, exposing Cal's frame-up immediately."
+      },
+      {
+        "moment": "When Rose jumps off the lifeboat to stay with Jack on the sinking Titanic.",
+        "original_outcome": "Rose reunites with Jack, and they face the terrifying final plunge of the ship together.",
+        "what_if": "Rose's jump is clumsy, initiating a slapstick sequence of events that turns the tragic sinking into a chaotic comedy."
+      }
+    ],
+    "scores": {
+      "coherence": 9.0,
+      "creativity": 9.0,
+      "fidelity": 8.0,
+      "surprise": 9.0,
+      "overall": 8.8,
+      "feedback": "This is an exceptionally funny and well-executed genre swap that maintains the characters' core dynamics while brilliantly subverting the tragedy. To elevate it further, consider adding a brief wrap-up scene with old Rose in 1996 to resolve the framing narrative, perhaps showing her still playing high-stakes poker with Brock Lovett. This would tie the comedic ending back to the film's overall structure.",
+      "plot_holes": [],
+      "passed": true
+    },
+    "score_history": [
+      8.8
+    ],
+    "revisions": 0
+  },
+  "steps": [
+    {
+      "agent": "enrichment",
+      "summary": "Titanic (1997): Historical romance; Rose DeWitt Bukater, Jack Dawson, Cal Hockley.",
+      "duration_ms": 13199
+    },
+    {
+      "agent": "analyst",
+      "summary": "3 divergence points; branching at: When Rose jumps off the lifeboat to stay with Jack on the sinking Titanic.",
+      "duration_ms": 23748
+    },
+    {
+      "agent": "writer",
+      "summary": "Wrote draft 1 (732 words).",
+      "duration_ms": 29240
+    },
+    {
+      "agent": "critic",
+      "summary": "Overall 8.8/10, passes.",
+      "duration_ms": 17182
+    },
+    {
+      "agent": "formatter",
+      "summary": "Formatted “A Very First-Class Sinking” (727 words).",
+      "duration_ms": 0
+    }
+  ],
+  "revisions": 0,
+  "error": null,
+  "model": "gemini-3.5-flash",
+  "duration_ms": 83376
+}

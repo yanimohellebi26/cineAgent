@@ -17,6 +17,7 @@ from app.agents.graph import AGENTS, Pipeline
 from app.agents.state import MODE_LABELS
 from app.api.schemas import GenerationRequest
 from app.db.repository import GenerationRepository
+from app.services.examples import example_summaries, load_examples
 from app.services.rate_limit import GenerationQuota, QuotaExceeded
 
 log = logging.getLogger(__name__)
@@ -47,6 +48,7 @@ async def meta(request: Request) -> dict[str, Any]:
     quota: GenerationQuota = request.app.state.quota
     return {
         "model": request.app.state.pipeline.model_name,
+        "offline": request.app.state.settings.llm_provider == "fake",
         "agents": list(AGENTS),
         "modes": [{"id": str(m), "label": label} for m, label in MODE_LABELS.items()],
         "directors": [{"id": d["id"], "name": d["name"]} for d in DIRECTORS.values()],
@@ -123,9 +125,17 @@ async def recent_generations(request: Request, limit: int = 12) -> list[dict[str
     return await request.app.state.generations.recent(min(max(limit, 1), 50))
 
 
+@router.get("/examples")
+async def examples() -> list[dict[str, Any]]:
+    """Recorded runs of the real pipeline (see ``app/services/examples.py``)."""
+    return example_summaries()
+
+
 @router.get("/generations/{generation_id}")
 async def get_generation(generation_id: str, request: Request) -> dict[str, Any]:
-    found = await request.app.state.generations.get(generation_id)
+    found = load_examples().get(generation_id)
+    if found is None:
+        found = await request.app.state.generations.get(generation_id)
     if found is None:
         raise HTTPException(404, detail="Generation not found.")
     return found

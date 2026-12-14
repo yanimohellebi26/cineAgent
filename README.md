@@ -55,11 +55,11 @@ Design choices worth noting:
 - **Live progress.** Each node emits `started`/`done` events and the writer emits its
   tokens through LangGraph's custom stream mode; FastAPI relays them as Server-Sent Events
   and the frontend reads them with `fetch` (EventSource cannot POST).
-- **Provider-agnostic.** Agents depend on a two-method `LLM` protocol. The production
-  implementation wraps LangChain's `ChatOpenAI`, so any OpenAI-compatible API works
-  (OpenAI, Groq, OpenRouter, DeepSeek, Mistral, a local Ollama) by setting
-  `LLM_BASE_URL` and `LLM_MODEL`. A deterministic `FakeLLM` runs the tests and the
-  offline mode.
+- **Provider-agnostic.** Agents depend on a two-method `LLM` protocol. One implementation
+  wraps LangChain's `ChatOpenAI`, so any OpenAI-compatible API works (OpenAI, Groq,
+  OpenRouter, DeepSeek, Mistral, a local Ollama) by setting `LLM_BASE_URL` and
+  `LLM_MODEL`; another calls Gemini on Vertex AI over REST with an API key
+  (`VERTEX_API_KEY`). A deterministic `FakeLLM` runs the tests and the offline mode.
 - **Safe to expose.** The API key stays on the server; each IP gets a few generations per
   hour and the server has a daily cap. Unexpected provider errors are logged, not sent to
   the browser.
@@ -73,7 +73,7 @@ Requirements: Python 3.11+, Node 20+.
 
 ```bash
 make setup                                # backend venv + frontend node_modules
-cp backend/.env.example backend/.env      # then set LLM_API_KEY (and LLM_BASE_URL/LLM_MODEL)
+cp backend/.env.example backend/.env      # then set LLM_API_KEY (or VERTEX_API_KEY for Gemini)
 make dev-backend                          # API on http://localhost:8000 (docs at /docs)
 make dev-frontend                         # UI on http://localhost:3000
 ```
@@ -126,18 +126,37 @@ curl -N -X POST localhost:8000/api/generations -H 'Content-Type: application/jso
 ## Tests and quality
 
 ```bash
-make test        # 49 backend tests, offline (fake LLM, mocked HTTP), about 1 s
+make test        # 60 backend tests, offline (fake LLM, mocked HTTP), about 2 s
 make lint        # ruff + eslint
 make typecheck   # tsc
 make build       # next build
 make e2e         # the real pipeline on 3 films with the provider in backend/.env
+make e2e-record  # same, saved to docs/examples (Markdown) and backend/app/examples (JSON)
 ```
 
 The tests cover the graph (happy path, revision loop, revision cap, unknown film), the SSE
 API (event order, persistence, validation, per-IP quota including spoofed
 `X-Forwarded-For`), the critic's scoring rules, JSON
 extraction from chatty answers, the `ChatOpenAI` wrapper against a mocked
-OpenAI-compatible server, and the Wikipedia client. CI runs the same checks on every push.
+OpenAI-compatible server, the Vertex AI client (endpoint, key in a header, streaming,
+retries), the scripted offline demo, and the Wikipedia client. CI runs the same checks on
+every push.
+
+## Example runs
+
+`make e2e-record` ran the whole pipeline with `gemini-3.5-flash` (Vertex AI) on
+2026-12-14. The outputs are kept as they came, with the agent trace:
+
+| Film | Mode | Ending | Critic | Time |
+|---|---|---|---|---|
+| The Matrix | Butterfly Effect: Neo takes the blue pill | [The Blue Pill Awakening](docs/examples/the-matrix-butterfly.md) | 8.0 | 253 s |
+| Titanic | Genre Swap: comedy | [A Very First-Class Sinking](docs/examples/titanic-genre_swap.md) | 8.8 | 83 s |
+| Spirited Away | Director's Cut: David Lynch | [The Hum of the New House](docs/examples/spirited-away-director_cut.md) | 8.8 | 39 s |
+
+The critic is the same model as the writer, so its scores are a self-assessment, not a
+benchmark. No draft fell below the threshold in these runs, so the revision loop was not
+triggered (the tests cover it). The run time is mostly model latency and varies a lot
+between calls.
 
 ## Project layout
 
@@ -157,9 +176,8 @@ frontend/
 
 ## Status and limits
 
-- Not yet run end to end against a real LLM in this repository: the pipeline is tested
-  with a scripted fake LLM and a mocked OpenAI-compatible server. `make e2e` performs the
-  real run once a key is set.
+- Run end to end with a real model on three films only (above); the OpenAI-compatible
+  path is tested against a mocked server, not yet against a live provider.
 - Quotas are kept in memory, which is right for a single demo instance; several instances
   would need Redis.
 - English Wikipedia by default (`WIKIPEDIA_LANG` changes it); the prompts ask for English.

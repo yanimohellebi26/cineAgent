@@ -18,7 +18,9 @@ class Settings(BaseSettings):
     # "openai" talks to any OpenAI-compatible endpoint (OpenAI, Groq, OpenRouter,
     # DeepSeek, Mistral, Gemini, a local Ollama...). "fake" is a deterministic,
     # offline stand-in used by the tests and for UI work without an API key.
-    llm_provider: Literal["openai", "fake"] = "openai"
+    # "vertex" calls Gemini on Vertex AI with an API key (VERTEX_API_KEY); it is picked
+    # automatically when that key is set and LLM_PROVIDER/LLM_API_KEY are not.
+    llm_provider: Literal["openai", "vertex", "fake"] = "openai"
     llm_api_key: str = ""
     llm_base_url: str | None = None
     llm_model: str = "gpt-4o-mini"
@@ -26,6 +28,14 @@ class Settings(BaseSettings):
     llm_creative_model: str | None = None
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 3
+
+    # --- Gemini on Vertex AI (LLM_PROVIDER=vertex) ---------------------------
+    vertex_api_key: str = ""
+    # Optional: with a project the project-scoped endpoint is used, otherwise the
+    # express-mode one. "global" or a region such as "europe-west1".
+    vertex_project: str = ""
+    vertex_location: str = "global"
+    gemini_model: str = "gemini-2.5-flash"
 
     # --- Pipeline -----------------------------------------------------------
     critic_threshold: float = Field(6.0, ge=0, le=10)
@@ -57,6 +67,14 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _require_key(self) -> Settings:
+        if (
+            "llm_provider" not in self.model_fields_set
+            and self.vertex_api_key
+            and not self.llm_api_key
+        ):
+            self.llm_provider = "vertex"
+        if self.llm_provider == "vertex" and not self.vertex_api_key:
+            raise ValueError("VERTEX_API_KEY is required when LLM_PROVIDER=vertex.")
         if self.llm_provider == "openai" and not self.llm_api_key and not self._is_local():
             raise ValueError(
                 "LLM_API_KEY is required when LLM_PROVIDER=openai "

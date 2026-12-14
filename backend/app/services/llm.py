@@ -8,6 +8,7 @@ endpoint, so switching to a cheaper provider is a matter of ``LLM_BASE_URL`` and
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -134,6 +135,105 @@ def _log_call(role: str, started: float, usage: Any) -> None:
 
 
 # --------------------------------------------------------------------------------------
+# Gemini on Vertex AI (REST, API key)
+# --------------------------------------------------------------------------------------
+
+
+class VertexLLM:
+    """Gemini through the Vertex AI REST API, authenticated with an API key.
+
+    The key travels in the ``x-goog-api-key`` header, never in the URL, so it cannot end
+    up in request logs. Transient errors (429, 5xx, timeouts) are retried with backoff.
+    """
+
+    RETRYABLE = {429, 500, 502, 503, 504}
+
+    def __init__(self, settings: Settings, http_client: Any = None) -> None:
+        import httpx
+
+        model, location = settings.gemini_model, settings.vertex_location or "global"
+        host = "aiplatform.googleapis.com"
+        if location != "global":
+            host = f"{location}-{host}"
+        path = f"publishers/google/models/{model}"
+        if settings.vertex_project:
+            path = f"projects/{settings.vertex_project}/locations/{location}/{path}"
+        self._base = f"https://{host}/v1/{path}"
+        self._http = http_client or httpx.AsyncClient(timeout=settings.llm_timeout_s)
+        self._headers = {"x-goog-api-key": settings.vertex_api_key}
+        self._retries = settings.llm_max_retries
+        self._name = model
+
+    @property
+    def model_name(self) -> str:
+        return self._name
+
+    @staticmethod
+    def _body(system: str, user: str, temperature: float) -> dict[str, Any]:
+        return {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": 8192},
+        }
+
+    @staticmethod
+    def _chunk_text(payload: dict[str, Any]) -> str:
+        candidates = payload.get("candidates") or [{}]
+        parts = (candidates[0].get("content") or {}).get("parts") or []
+        return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+
+    async def _send(self, method: str, body: dict[str, Any], *, stream: bool = False) -> Any:
+        import httpx
+
+        url = f"{self._base}:{method}" + ("?alt=sse" if stream else "")
+        for attempt in range(self._retries + 1):
+            try:
+                request = self._http.build_request("POST", url, json=body, headers=self._headers)
+                response = await self._http.send(request, stream=stream)
+            except httpx.TransportError as exc:
+                if attempt == self._retries:
+                    raise LLMError(f"Vertex AI unreachable: {type(exc).__name__}") from exc
+            else:
+                if response.status_code < 400:
+                    return response
+                if stream:
+                    await response.aread()
+                if response.status_code not in self.RETRYABLE or attempt == self._retries:
+                    raise LLMError(
+                        f"Vertex AI answered HTTP {response.status_code}: {response.text[:300]}"
+                    )
+            await asyncio.sleep(min(2**attempt, 20))
+        raise LLMError("Vertex AI: retries exhausted")  # pragma: no cover
+
+    async def complete(self, *, role: str, system: str, user: str) -> str:
+        started = time.perf_counter()
+        response = await self._send("generateContent", self._body(system, user, 0.2))
+        payload = response.json()
+        text = self._chunk_text(payload)
+        usage = payload.get("usageMetadata") or {}
+        _log_call(role, started, {"total_tokens": usage.get("totalTokenCount")})
+        if not text:
+            reason = (payload.get("candidates") or [{}])[0].get("finishReason")
+            raise LLMError(f"Vertex AI returned no text (finishReason={reason})")
+        return text
+
+    async def stream(self, *, role: str, system: str, user: str) -> AsyncIterator[str]:
+        started = time.perf_counter()
+        response = await self._send(
+            "streamGenerateContent", self._body(system, user, 0.9), stream=True
+        )
+        try:
+            async for line in response.aiter_lines():
+                if line.startswith("data:"):
+                    text = self._chunk_text(json.loads(line[5:]))
+                    if text:
+                        yield text
+        finally:
+            await response.aclose()
+        _log_call(role, started, None)
+
+
+# --------------------------------------------------------------------------------------
 # Offline implementation
 # --------------------------------------------------------------------------------------
 
@@ -148,13 +248,16 @@ class FakeLLM:
     ``calls`` so tests can assert on the prompts each agent sent.
     """
 
-    def __init__(self, script: dict[str, Any] | None = None) -> None:
+    def __init__(
+        self, script: dict[str, Any] | None = None, *, name: str = "fake-llm (offline)"
+    ) -> None:
         self._script = {**default_fake_script(), **(script or {})}
+        self._name = name
         self.calls: list[dict[str, str]] = []
 
     @property
     def model_name(self) -> str:
-        return "fake-llm (offline)"
+        return self._name
 
     def _answer(self, role: str, system: str, user: str) -> str:
         self.calls.append({"role": role, "system": system, "user": user})
@@ -235,5 +338,9 @@ def default_fake_script() -> dict[str, Any]:
 
 def build_llm(settings: Settings) -> LLM:
     if settings.llm_provider == "fake":
-        return FakeLLM()
+        from app.services.demo_llm import DEMO_MODEL_NAME, demo_script
+
+        return FakeLLM(demo_script(), name=DEMO_MODEL_NAME)
+    if settings.llm_provider == "vertex":
+        return VertexLLM(settings)
     return ChatLLM(settings)

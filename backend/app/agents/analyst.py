@@ -87,7 +87,7 @@ def make_analyst_agent(llm: LLM):
             raise AgentError("The Story Analyst returned an empty plan.")
         summary = (
             f"{len(analysis['divergence_points'])} divergence points; "
-            f"branching at: {analysis['chosen_divergence'] or 'final act'}."
+            f"branching at: {analysis['chosen_divergence'].rstrip('.') or 'final act'}."
         )
         return {"analysis": analysis}, summary
 

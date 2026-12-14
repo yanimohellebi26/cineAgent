@@ -18,13 +18,15 @@ def split_title(draft: str) -> tuple[str, str]:
 
 def premise(state: PipelineState) -> str:
     mode = state["mode"]
-    branch = state["analysis"].get("chosen_divergence") or "the final act"
+    chosen = (state["analysis"].get("chosen_divergence") or "").strip().rstrip(".")
+    where = f"“{chosen}”" if chosen else "the final act"
     if mode == Mode.BUTTERFLY:
-        return f"At “{branch}”, one thing changes: {state.get('butterfly_change')}."
+        change = (state.get("butterfly_change") or "").strip().rstrip(".")
+        return f"At {where}, one thing changes: {change}."
     if mode == Mode.GENRE_SWAP:
-        return f"From {branch}, the film turns into a {state.get('target_genre')}."
+        return f"From {where}, the film turns into a {state.get('target_genre')}."
     director = DIRECTORS[state.get("director") or ""]
-    return f"{director['name']} re-cuts the ending from {branch}."
+    return f"{director['name']} re-cuts the ending from {where}."
 
 
 def build_result(state: PipelineState) -> dict[str, Any]:
