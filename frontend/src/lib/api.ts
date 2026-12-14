@@ -1,4 +1,5 @@
 import type {
+  ExampleSummary,
   GenerationRequest,
   Meta,
   RecentGeneration,
@@ -32,6 +33,7 @@ async function errorMessage(response: Response): Promise<string> {
 
 export const getMeta = () => getJson<Meta>("/api/meta");
 export const getRecent = () => getJson<RecentGeneration[]>("/api/generations?limit=8");
+export const getExamples = () => getJson<ExampleSummary[]>("/api/examples");
 export const getGeneration = (id: string) =>
   getJson<StoredGeneration>(`/api/generations/${encodeURIComponent(id)}`);
 

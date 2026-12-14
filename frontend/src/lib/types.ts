@@ -53,6 +53,8 @@ export interface GenerationResult {
 
 export interface Meta {
   model: string;
+  /** True when the server has no LLM key and runs the scripted offline demo. */
+  offline?: boolean;
   agents: AgentName[];
   modes: { id: Mode; label: string }[];
   directors: { id: string; name: string }[];
@@ -67,6 +69,11 @@ export interface RecentGeneration {
   headline: string | null;
   overall: number | null;
   created_at: string;
+}
+
+/** A run of the real pipeline recorded with `make e2e-record`. */
+export interface ExampleSummary extends RecentGeneration {
+  model: string;
 }
 
 export interface StoredGeneration extends RecentGeneration {

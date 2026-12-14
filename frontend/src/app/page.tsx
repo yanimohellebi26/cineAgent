@@ -5,8 +5,8 @@ import { AgentTimeline } from "@/components/AgentTimeline";
 import { EndingResult, StreamingDraft } from "@/components/EndingView";
 import { GenerateForm } from "@/components/GenerateForm";
 import { RecentList } from "@/components/RecentList";
-import { getMeta, getRecent } from "@/lib/api";
-import type { Meta, RecentGeneration } from "@/lib/types";
+import { getExamples, getMeta, getRecent } from "@/lib/api";
+import type { ExampleSummary, Meta, RecentGeneration } from "@/lib/types";
 import { useGeneration } from "@/lib/useGeneration";
 
 const PIPELINE = ["Context", "Analyst", "Writer", "Critic", "Formatter"];
@@ -15,13 +15,19 @@ export default function Home() {
   const { state, start, cancel } = useGeneration();
   const [meta, setMeta] = useState<Meta | null>(null);
   const [recent, setRecent] = useState<RecentGeneration[]>([]);
+  const [examples, setExamples] = useState<ExampleSummary[]>([]);
   const [apiDown, setApiDown] = useState(false);
 
   useEffect(() => {
     getMeta()
       .then(setMeta)
       .catch(() => setApiDown(true));
+    getExamples()
+      .then(setExamples)
+      .catch(() => undefined);
   }, []);
+
+  const exampleModels = [...new Set(examples.map((e) => e.model))].join(", ");
 
   // Refresh the quota and the recent list whenever a run finishes.
   useEffect(() => {
@@ -55,6 +61,26 @@ export default function Home() {
           The CineAgent API is not reachable right now. Start the backend (
           <code>make dev-backend</code>) or try again later.
         </p>
+      )}
+
+      {meta?.offline && (
+        <aside className="max-w-3xl rounded-lg border border-amber/40 bg-amber/10 p-4 text-sm leading-relaxed">
+          <p className="font-medium text-amber">Public demo without an LLM key</p>
+          <p className="mt-1 text-muted">
+            The Wikipedia lookup, the LangGraph graph and the live stream below are real, but
+            the agents&apos; texts are scripted: no model is called and nothing costs a cent.
+            {examples.length > 0 && (
+              <>
+                {" "}
+                To read what the same pipeline writes with a real model, open one of the{" "}
+                <a href="#examples" className="text-white underline underline-offset-2">
+                  {examples.length} recorded endings
+                </a>{" "}
+                ({exampleModels}).
+              </>
+            )}
+          </p>
+        </aside>
       )}
 
       <div className="grid gap-8 lg:grid-cols-[400px_1fr]">
@@ -103,7 +129,17 @@ export default function Home() {
         </section>
       </div>
 
-      <RecentList items={recent} />
+      <div id="examples" className="scroll-mt-6">
+        <RecentList
+          items={examples}
+          title="Endings written by a real model"
+          note={`Full pipeline runs recorded with ${exampleModels}, text kept as generated.`}
+        />
+      </div>
+      <RecentList
+        items={recent}
+        title={meta?.offline ? "Recent runs on this server (scripted)" : "Recent endings"}
+      />
     </div>
   );
 }
