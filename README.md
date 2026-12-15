@@ -13,8 +13,8 @@ it token by token, one critiques it and sends it back for a rewrite if it is wea
 assembles the result.
 
 **Live demo: [cineagent-sigma.vercel.app](https://cineagent-sigma.vercel.app)** (no sign-up,
-nothing to install). The public demo runs without an LLM key: the Wikipedia lookup, the
-LangGraph graph and the live stream are real, the agents' texts are scripted and say so.
+nothing to install). The public demo runs the whole pipeline with Gemini
+(`gemini-3.5-flash` on Vertex AI), within an hourly quota per visitor.
 Three [endings written by Gemini](#example-runs) through the same pipeline are one click
 away on the page.
 
@@ -201,8 +201,8 @@ frontend/
   path is tested against a mocked server, not yet against a live provider.
 - Quotas are kept in memory, which is right for a single demo instance; several instances
   would need Redis. On Vercel each function instance counts on its own and keeps its own
-  short-lived SQLite history, which is acceptable for the keyless demo (it costs nothing)
-  but not for a deployment with a paid key.
+  short-lived SQLite history, so the quotas of the public demo hold per instance, not
+  across the deployment.
 - English Wikipedia by default (`WIKIPEDIA_LANG` changes it); the prompts ask for English.
 
 Next ideas, from the product plan: screenplay output, a debate mode with two writers,
